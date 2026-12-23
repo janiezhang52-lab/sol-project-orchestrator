@@ -12,13 +12,20 @@
 - formal ZIP SHA-256：`92a62af2641e027390c8bbfe2d64d710bc2fb5f267cf470cb75d5dc31d3c0b84`
 - release tree SHA-256：`0cb9a029e29cd57af9609d4b6be88dfe63e5dd8dfc9c424afb9e90fedd5641ae`
 
-正式 ZIP 的 7 个普通文件与公开仓 `release/sol-project-orchestrator/` 中的正式 release tree 逐字节一致。私有开发仓的 Git object 身份只保留在内部冻结记录中，不在公共仓发布。
+正式 ZIP 的 7 个普通文件与公开仓 `v0.3.3` tag 下 `release/sol-project-orchestrator/` 的 release tree 逐字节一致。之后的版本会改动这个目录，不再与该 ZIP 一致。私有开发仓的 Git object 身份只保留在内部冻结记录中，不在公共仓发布。
+
+## 0.4.0-preview.1（未经真实 Codex 验收）
+
+- version：`0.4.0-preview.1`
+- release tree SHA-256：`94ac017842f4a5c1110405eba405b15cb1e1abb7a6bcd7ee8cfbcc5c70c9260f`
+
+这个版本改动了 `SKILL.md`、`scripts/sol_driver.py` 和 `manifest.json`，其余 4 个运行包文件不变。它只在本地验证过：公开布局 suite 为 `85/85 PASS`，其中 28 项使用模拟 Codex。模拟环境的返回格式和等待规则按 openai/codex 公开源码 `254fb63`（2026-12-23）中的窗口工具编写；桌面版本身不开源，实际行为以真实运行为准。Windows 与 macOS 都没有跑过真实完整链，v0.3.3 的平台验收不延伸到这个版本。
 
 ## 公开仓历史与记录范围
 
 公开仓已有独立于私有开发仓的历史，`v0.3.3` 指向公开发布快照；公开 commit 身份请查看仓库 tag，不得冒充内部开发历史。[已发布的 v0.3.3](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/tag/v0.3.3)提供正式 ZIP 和校验文件。文档更新不重打包，也不改变上述正式包身份。
 
-`source-manifest.json` 和根目录 `SHA256SUMS.txt` 保留为冻结快照记录；其中发布前状态字段和文件哈希描述的是记录时的快照，不覆盖后续每次 README 更新或翻译，也不表示当前分支完整清单。本次文档更新不改这些记录或正式运行包的七个文件，新文档及修订由 Git 记录。
+`source-manifest.json` 和根目录 `SHA256SUMS.txt` 保留为冻结快照记录；其中发布前状态字段和文件哈希描述的是记录时的快照，不覆盖后续每次 README 更新或翻译，也不表示当前分支完整清单。这些记录只对应 v0.3.3，后续版本不改写它们；新文档及修订由 Git 记录。
 
 ## 平台验证边界
 

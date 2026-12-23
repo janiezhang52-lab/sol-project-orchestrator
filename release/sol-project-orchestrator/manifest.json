@@ -1,9 +1,9 @@
 {
   "schema": "sol-vnext-mvp-release-manifest-v1",
-  "version": "0.3.3",
+  "version": "0.4.0-preview.1",
   "self_excluded": true,
   "tree_hash_algorithm": "sha256(path_utf8 + NUL + decimal_bytes + NUL + sha256_hex + LF), sorted by path_utf8",
-  "tree_sha256": "0cb9a029e29cd57af9609d4b6be88dfe63e5dd8dfc9c424afb9e90fedd5641ae",
+  "tree_sha256": "94ac017842f4a5c1110405eba405b15cb1e1abb7a6bcd7ee8cfbcc5c70c9260f",
   "files": [
     {
       "path": "LICENSE",
@@ -22,8 +22,8 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 8261,
-      "sha256": "e876508851b178624856b6dab31af48285f9dedd1ae8a00531e434d70d99aa03"
+      "bytes": 10272,
+      "sha256": "cc8fe87f2e290c3b820b83d91cea97dd96fc3955cce25fcac6a30f750076de60"
     },
     {
       "path": "agents/openai.yaml",
@@ -32,8 +32,8 @@
     },
     {
       "path": "scripts/sol_driver.py",
-      "bytes": 76550,
-      "sha256": "8786f2d4744a16016cbd15d4eb4f6814b3a84dc62df9b4ce71bb1482999cf894"
+      "bytes": 92792,
+      "sha256": "9d7d7b43c545ba5a783c5d247e463207b7b4352103d0d8d6edbd1fcffdeb800d"
     }
   ]
 }
