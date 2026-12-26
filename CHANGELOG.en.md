@@ -4,7 +4,7 @@
 
 ## 0.4.0-preview.1 — 2026-12-22
 
-Preview: completed two consecutive rounds in the real Codex desktop app on macOS, one of them with a five-minute task; not tested on Windows yet. The four roles, the fixed sequence, and the user's final decision are unchanged.
+Preview: completed two consecutive rounds in the real Codex desktop app on macOS, one of them with a five-minute task; not rerun on Windows since these changes. The four roles, the fixed sequence, and the user's final decision are unchanged.
 
 Fixed:
 

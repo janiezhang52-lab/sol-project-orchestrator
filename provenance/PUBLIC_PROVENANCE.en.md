@@ -28,7 +28,7 @@ Real runs: on 2026-12-26, the author ran two consecutive rounds in one project i
 - Round one: turned four source files into one event plan. The driver's comparison showed that only the target file was added.
 - Round two: 01 ran `sleep 300` once and recorded the start and end times, 300 seconds apart. The chain did not pause.
 
-The ledger and screenshots are not public. Failed work, waiting for approval, recovery after an interruption, and Windows have not been covered by a real run, and v0.3.3's platform acceptance does not extend to this version.
+The ledger and screenshots are not public. This version has not been rerun on Windows since these changes, and failed work, waiting for approval, and recovery after an interruption have not been covered by a real run. v0.3.3's acceptance on Windows and macOS does not extend to this version.
 
 ## Public repository history
 
