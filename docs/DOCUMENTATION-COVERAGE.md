@@ -37,6 +37,14 @@ See the checks recorded below. Historical acceptance claims in translated pages 
 - Across both repositories, 32 unique public HTTPS destinations returned HTTP 200 on 2026-10-22, including release/download URLs. HTTP availability does not verify every anchor, private-reporting permission, or page content claim. / 两仓库共 32 个 HTTPS 地址返回 200，不等于逐一验证锚点、私密报告权限或内容结论。
 - Runtime files, original legal texts, and image pixels match the base commit. No release ZIP was rebuilt. / 运行文件、法律原文和图片与基线一致，未重打包。
 
+## 0.4.0-preview.1 — 2026-12-22 / 预览版文档更新
+
+The sections above and below describe earlier reviews of v0.3.3 and stay as historical records. This version changes runtime behavior, so `SKILL.md`, the driver, and the manifest are no longer byte-identical to v0.3.3. / 本文其余部分是 v0.3.3 时期的历史检查记录，原样保留。这个版本改了运行行为，`SKILL.md`、driver 和 manifest 不再与 v0.3.3 逐字节一致。
+
+- Updated in both languages: README, changelog, and public provenance. / 中英文同步更新：README、版本记录、公开来源说明。
+- Unchanged: the product contract, licenses, images, `provenance/source-manifest.json`, and `SHA256SUMS.txt`. / 未改动：产品合同、许可证、图片、冻结清单与校验值。
+- `python3 -B -m unittest discover -s tests -p 'test_*.py'`: **85/85 passed**, using a simulated Codex host. Real macOS runs are recorded in [public provenance](../provenance/PUBLIC_PROVENANCE.en.md). / 公开套件 85/85 通过，使用模拟 Codex。macOS 上的真实运行见[公开来源与验证范围](../provenance/PUBLIC_PROVENANCE.md)。
+
 ## Preview integration review — 2026-10-28 / 英文预览导航复核
 
 The earlier 2026-10-22 checks above remain historical. This follow-up integrates the existing main-branch preview documents into the same documentation PR; it does not change either runtime or republish a release. / 上述 2026-10-22 检查仍为历史记录；本次在原文档 PR 中接入 main 已有预览说明，不改运行程序或发布包。

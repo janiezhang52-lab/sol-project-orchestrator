@@ -6,6 +6,8 @@ The downloaded English driver passed 43 isolated contract tests, including the s
 
 [Download the English preview](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/tag/v0.3.4-en-preview.1) · [中文项目首页](README.md) · [English documentation for the original v0.3.3 Chinese-command runtime](README.en.md)
 
+This preview does not include the changes in [0.4.0-preview.1](CHANGELOG.en.md).
+
 Actual English commands, role prompts and results, with separate English ledger storage. 43 isolated driver tests passed, including a simulated full chain. Install sol-project-orchestrator-en. No live four-thread Windows/macOS acceptance run has been completed for this new package; original 0.3.3 certification does not cover it.
 
 

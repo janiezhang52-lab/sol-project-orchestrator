@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | English
 
-**Edition scope:** this page documents the original **v0.3.3 runtime with Chinese commands** in English. For **v0.3.4 with English commands, role prompts, and results**, use the [English runtime preview](ENGLISH-PREVIEW.md) and its [installation and usage check](INSTALLATION-CHECK.md). The original Windows/macOS acceptance does not certify that preview.
+**Edition scope:** this page documents **v0.4.0-preview.1, the runtime with Chinese commands**, in English. The formal release, [v0.3.3](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/tag/v0.3.3), passed black-box acceptance on real Codex hosts on both Windows and macOS. Building on it, this version fixes long tasks stalling, failures without reasons, and projects that could only be used once (see the [changelog](CHANGELOG.en.md)). It has completed real runs on macOS and has not been rerun on Windows since these changes. For **v0.3.4 with English commands, role prompts, and results**, use the [English runtime preview](ENGLISH-PREVIEW.md) and its [installation and usage check](INSTALLATION-CHECK.md); it does not include these fixes.
 
 `Sol Project Orchestrator`
 
@@ -52,6 +52,8 @@ You: 去执行
      what is verified, and what is genuinely blocked
 
 You: 接受产品 / 需要修订 / 拒绝产品
+
+You: 立项：Fix the problem that was just found      <- same project, next round
 ```
 
 The arrows mean that 00 advances stages according to the driver. They do not mean that 01, 02, and 03 privately assign work or pass messages to one another. The four windows are how Sol works; they are not four jobs for you to manage. You do not create downstream windows or copy task IDs, JSON, receipts, or internal commands.
@@ -62,7 +64,7 @@ The arrows mean that 00 advances stages according to the driver. They do not mea
 | --- | --- | --- |
 | `00｜Sol Project Controller` | Freeze the goal, advance the workflow, wait for and read stage results, and return the complete facts to you | Does not replace 02's acceptance and does not accept the product for you |
 | `01｜Execution` | Produce the real deliverable against the frozen goal and report the actual result | Cannot accept its own work |
-| `02｜Independent Acceptance` | Perform an independent, read-only check of the frozen goal and real artifact, then report an acceptance result | Does not modify the product |
+| `02｜Independent Acceptance` | Perform an independent, read-only check of the frozen goal and real artifact, then report an acceptance result | Does not modify the product; the driver compares files before and after acceptance and tells you about any change |
 | `03｜Technical Closeout` | Read the original reports from 01 and 02 separately and determine whether the goal, evidence, and blockers form a technical closeout | Is not a second acceptance role |
 | **You (final decision-maker)** | Decide the goal, taste, tradeoffs, and whether to accept the product | Do not need to become a fifth acceptance role |
 
@@ -87,9 +89,11 @@ The executor cannot issue its own acceptance. The acceptance role cannot modify 
 
 Through the driver, 00 obtains the current stage and single next action from the external ledger, then waits for and reads 01, 02, and 03 in sequence. You do not need to open every window to ask where the work stands or combine three reports yourself.
 
+When work takes long, 00 keeps waiting instead of asking you every few minutes. It normally interrupts you only when a window is waiting for your approval or answer, when the result of a step cannot be confirmed, or when a role is still working after roughly three hours of waiting.
+
 ### Responsibility returns to the controller
 
-Sol does more than dispatch work. It confirms that each stage result has returned, then the controller brings the execution, acceptance, and closeout facts back to you. When something fails, Sol returns the real blocker instead of calling the work "almost successful."
+Sol does more than dispatch work. It confirms that each stage result has returned, then the controller brings the execution, acceptance, and closeout facts back to you. When something fails, Sol returns the real blocker instead of calling the work "almost successful": who was stopped, why, and which files each stage really changed.
 
 ### Recovery after interruption
 
@@ -103,18 +107,21 @@ Each round advances only one Host action specified by the driver. Side-effecting
 
 Sol does not write its ledger into your project, run Git commands, or directly modify `.git/**`. Your working tree should contain only product changes permitted by the frozen goal.
 
+To check what each stage really changed, the driver reads project files and fingerprints them. It records only paths and SHA-256 values in the ledger, never contents, does not read `.git`, and skips dependency and cache directories such as `node_modules`. It can show that files changed during a stage, not who changed them. Above 5,000 files it compares only part of the project and says so.
+
 Sol reduces the risks of self-certification, omission, and manual tracking. It does not claim that different AI tasks can never share the same bias, and it does not describe the SQLite ledger as a tamper-proof security system.
 
 ## What you say to the controller
 
-- `立项：<non-empty goal>`: freeze a goal and prepare the four-task chain.
+- `立项：<non-empty goal>`: freeze a goal and prepare the four-task chain. After a round has ended, send it again in the same project to start the next one.
 - `去执行`: authorize 01 to begin real product work.
 - `接受产品`: make the final product-acceptance decision.
-- `需要修订`: preserve the facts, end the current chain, and mark revision as required.
+- `需要修订`: preserve the facts, end the round, and mark revision as required. Say what to change with a new `立项：`.
 - `拒绝产品`: reject the current product result.
-- `继续核对` and `停止`: use only when Sol explicitly offers the corresponding option.
+- `继续核对`: continue after Sol has stopped to ask for you and you have dealt with it.
+- `停止`: end the round at any time. This is not a rejection. Work already running in another window does not stop by itself; stop it in that window.
 
-The Chinese trigger phrases above are the exact commands recognized by v0.3.3.
+The Chinese trigger phrases above are the exact commands recognized by v0.3.3 and v0.4.0-preview.1.
 
 ## When Sol is worth using
 
@@ -122,31 +129,35 @@ Sol is useful when a task has a long delivery chain, will be iterated over time,
 
 A translation, one title edit, or a concept explanation that a person can verify in a few minutes usually does not need a four-role responsibility chain. Sol should not over-govern simple work.
 
-The v0.3.3 runtime described here supports only a fresh A0 starting point inside one saved Codex project and always uses the four tasks 00, 01, 02, and 03. It does not automatically migrate old ledgers or combine cross-project state into one recovery.
+Know these limits first:
+
+- **The first round needs a project without other conversations.** After that, the same project can run one round after another; each round creates new 01, 02, and 03 windows.
+- **01 cannot use the network or install dependencies.** Install what the work needs beforehand, or 01 will report that it is blocked.
+- **A round has a fixed cost.** Even the smoothest round takes 00 more than thirty tool calls, and long work adds more checks while waiting.
+- **The next round never starts by itself.** When something does not pass, Sol gives the reason and you decide whether to go again.
 
 ## Installation
 
-Download the [formal v0.3.3 ZIP](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/download/v0.3.3/sol-project-orchestrator-0.3.3.zip) from the [release page](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/tag/v0.3.3). Use the formal package, rather than GitHub’s automatically generated source archive, for installation.
+- **v0.4.0-preview.1**: use the `release/sol-project-orchestrator` folder in this repository.
+- **v0.3.3**: download the [formal ZIP](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/download/v0.3.3/sol-project-orchestrator-0.3.3.zip) from the [release page](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/tag/v0.3.3), rather than GitHub’s automatically generated source archive.
 
-Sol is a local Codex Skill with a Python driver and an external SQLite ledger. It requires a saved Codex project and the Host tools named in the packaged Skill; the Skill obtains bundled Python through the Host. It is not a standalone web service. Tool or project-binding mismatches stop the workflow; compatibility with every future Host version is not guaranteed. This documentation translation does not change v0.3.3's Chinese trigger phrases; the separate v0.3.4 English preview has its own commands and ledger.
+Sol is a local Codex Skill with a Python driver and an external SQLite ledger. It requires a saved Codex project and the Host tools named in the packaged Skill; the Skill obtains bundled Python through the Host. It is not a standalone web service. Tool or project-binding mismatches stop the workflow; compatibility with every future Host version is not guaranteed. This page does not change the Chinese trigger phrases; the separate v0.3.4 English preview has its own commands and ledger.
 
-Extract the seven files from the formal ZIP and preserve their directory structure in either location:
+Place the seven files, with their directory structure, in either location:
 
 - User scope: `$HOME/.agents/skills/sol-project-orchestrator`
 - Repository scope: `$REPO_ROOT/.agents/skills/sol-project-orchestrator`
 
+To upgrade from v0.3.3, replace the whole old folder; existing ledgers keep working. Do not reopen a ledger with v0.3.3 after the new version has used it.
+
 Restart Codex if the new Skill does not appear. See the [official Codex Skills documentation](https://developers.openai.com/codex/skills) for installation and discovery rules.
 
-## v0.3.3 verified identity
+## How far each version has been verified
 
-The same exact formal ZIP completed the full product chain in both fresh Windows Git and fresh macOS Git projects. Neither result was accepted automatically by the system; each entered `PRODUCT_ACCEPTED` only after an explicit final product decision.
+- **v0.4.0-preview.1**: on 2026-12-26 it completed two consecutive rounds in one project in the real Codex desktop app on macOS, both reaching the user's final decision. In the second round, 01 worked for five minutes and the chain did not pause. The public suite passes `85/85`. It has not been rerun on Windows since these changes. Failed work, waiting for approval, and recovery after an interruption have been tested only against a simulated host modelled on the public Codex source.
+- **v0.3.3**: the same formal ZIP completed the full chain once each in fresh Windows and macOS Git projects, both accepted explicitly by the user. It predates later changes to Codex's window tools, so it is not guaranteed to work on newer Codex versions.
 
-- Formal package: `sol-project-orchestrator-0.3.3.zip`
-- Size: `31633` bytes
-- SHA-256: `92a62af2641e027390c8bbfe2d64d710bc2fb5f267cf470cb75d5dc31d3c0b84`
-- Release tree SHA-256: `0cb9a029e29cd57af9609d4b6be88dfe63e5dd8dfc9c424afb9e90fedd5641ae`
-
-The complete frozen-source static suite passed `59/59`. The public snapshot excludes private internal state documents and its public-layout suite passed `57/57`; the two omitted checks cover only those internal state documents, not runtime code.
+Package sizes, hashes, and evidence boundaries are in [public provenance](provenance/PUBLIC_PROVENANCE.en.md).
 
 ## Creator and collaboration
 
