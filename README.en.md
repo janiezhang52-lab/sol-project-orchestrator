@@ -138,12 +138,14 @@ Know these limits first:
 
 ## Installation
 
-- **v0.4.0-preview.1**: use the `release/sol-project-orchestrator` folder in this repository.
-- **v0.3.3**: download the [formal ZIP](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/download/v0.3.3/sol-project-orchestrator-0.3.3.zip) from the [release page](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/tag/v0.3.3), rather than GitHub’s automatically generated source archive.
+- **v0.4.0-preview.1 (preview)**: download the [package](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/download/v0.4.0-preview.1/sol-project-orchestrator-0.4.0-preview.1.zip) from the [release page](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/tag/v0.4.0-preview.1).
+- **v0.3.3 (formal release)**: download the [formal ZIP](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/download/v0.3.3/sol-project-orchestrator-0.3.3.zip) from the [release page](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/tag/v0.3.3).
+
+For either version, do not use GitHub’s automatically generated source archive.
 
 Sol is a local Codex Skill with a Python driver and an external SQLite ledger. It requires a saved Codex project and the Host tools named in the packaged Skill; the Skill obtains bundled Python through the Host. It is not a standalone web service. Tool or project-binding mismatches stop the workflow; compatibility with every future Host version is not guaranteed. This page does not change the Chinese trigger phrases; the separate v0.3.4 English preview has its own commands and ledger.
 
-Place the seven files, with their directory structure, in either location:
+Extract the package and place its seven files, with their directory structure, in either location:
 
 - User scope: `$HOME/.agents/skills/sol-project-orchestrator`
 - Repository scope: `$REPO_ROOT/.agents/skills/sol-project-orchestrator`

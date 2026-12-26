@@ -19,6 +19,9 @@ The [published v0.3.3 release](https://github.com/janiezhang52-lab/sol-project-o
 ## 0.4.0-preview.1 (preview)
 
 - Version: `0.4.0-preview.1`
+- Package ZIP: `sol-project-orchestrator-0.4.0-preview.1.zip`
+- Package ZIP bytes: `38213`
+- Package ZIP SHA-256: `bc2e2973aa4a43944d4e3d8db01e731709b7d344905682edf0731cd3f37a1023`
 - Release tree SHA-256: `94ac017842f4a5c1110405eba405b15cb1e1abb7a6bcd7ee8cfbcc5c70c9260f`
 
 This version changes `SKILL.md`, `scripts/sol_driver.py`, and `manifest.json`; the other four package files are unchanged. The public-layout suite recorded `85/85 PASS`, and 28 of those tests use a simulated Codex host. Its response shapes and waiting rules follow the window tools in the public openai/codex source at `254fb63` (2026-12-23). The desktop app itself is not open source, so real behavior is decided by a real run.

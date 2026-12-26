@@ -17,6 +17,9 @@
 ## 0.4.0-preview.1（预览版）
 
 - version：`0.4.0-preview.1`
+- package ZIP：`sol-project-orchestrator-0.4.0-preview.1.zip`
+- package ZIP bytes：`38213`
+- package ZIP SHA-256：`bc2e2973aa4a43944d4e3d8db01e731709b7d344905682edf0731cd3f37a1023`
 - release tree SHA-256：`94ac017842f4a5c1110405eba405b15cb1e1abb7a6bcd7ee8cfbcc5c70c9260f`
 
 这个版本改动了 `SKILL.md`、`scripts/sol_driver.py` 和 `manifest.json`，其余 4 个运行包文件不变。公开布局 suite 为 `85/85 PASS`，其中 28 项使用模拟 Codex。模拟环境的返回格式和等待规则按 openai/codex 公开源码 `254fb63`（2026-12-23）中的窗口工具编写；桌面版本身不开源，实际行为以真实运行为准。
