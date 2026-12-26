@@ -43,7 +43,7 @@ The sections above and below describe earlier reviews of v0.3.3 and stay as hist
 
 - Updated in both languages: README, changelog, and public provenance. / 中英文同步更新：README、版本记录、公开来源说明。
 - Unchanged: the product contract, licenses, images, `provenance/source-manifest.json`, and `SHA256SUMS.txt`. / 未改动：产品合同、许可证、图片、冻结清单与校验值。
-- `python3 -B -m unittest discover -s tests -p 'test_*.py'`: **85/85 passed**, using a simulated Codex host. No real Host run was performed. / 公开套件 85/85 通过，使用模拟 Codex，没有做真实 Host 验收。
+- `python3 -B -m unittest discover -s tests -p 'test_*.py'`: **85/85 passed**, using a simulated Codex host. Real macOS runs are recorded in [public provenance](../provenance/PUBLIC_PROVENANCE.en.md). / 公开套件 85/85 通过，使用模拟 Codex。macOS 上的真实运行见[公开来源与验证范围](../provenance/PUBLIC_PROVENANCE.md)。
 
 ## Preview integration review — 2026-10-28 / 英文预览导航复核
 

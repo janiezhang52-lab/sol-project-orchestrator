@@ -16,12 +16,19 @@ According to the release record, the seven regular files in the formal ZIP match
 
 The [published v0.3.3 release](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/tag/v0.3.3) supplies the formal ZIP and its checksum. Documentation updates do not rebuild that ZIP or change its identity.
 
-## 0.4.0-preview.1 (no real Codex acceptance)
+## 0.4.0-preview.1 (preview)
 
 - Version: `0.4.0-preview.1`
 - Release tree SHA-256: `94ac017842f4a5c1110405eba405b15cb1e1abb7a6bcd7ee8cfbcc5c70c9260f`
 
-This version changes `SKILL.md`, `scripts/sol_driver.py`, and `manifest.json`; the other four package files are unchanged. It has been verified locally only: the public-layout suite recorded `85/85 PASS`, and 28 of those tests use a simulated Codex host. Its response shapes and waiting rules follow the window tools in the public openai/codex source at `254fb63` (2026-12-23). The desktop app itself is not open source, so real behavior is decided by a real run. No real full chain has been run on Windows or macOS, and v0.3.3's platform acceptance does not extend to this version.
+This version changes `SKILL.md`, `scripts/sol_driver.py`, and `manifest.json`; the other four package files are unchanged. The public-layout suite recorded `85/85 PASS`, and 28 of those tests use a simulated Codex host. Its response shapes and waiting rules follow the window tools in the public openai/codex source at `254fb63` (2026-12-23). The desktop app itself is not open source, so real behavior is decided by a real run.
+
+Real runs: on 2026-12-26, the author ran two consecutive rounds in one project in the Codex desktop app on macOS. In both rounds 01, 02, and 03 finished and the chain reached the user's final decision.
+
+- Round one: turned four source files into one event plan. The driver's comparison showed that only the target file was added.
+- Round two: 01 ran `sleep 300` once and recorded the start and end times, 300 seconds apart. The chain did not pause.
+
+The ledger and screenshots are not public. Failed work, waiting for approval, recovery after an interruption, and Windows have not been covered by a real run, and v0.3.3's platform acceptance does not extend to this version.
 
 ## Public repository history
 

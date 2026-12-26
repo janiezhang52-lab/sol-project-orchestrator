@@ -2,7 +2,7 @@
 
 简体中文 | [English](README.en.md)
 
-本文介绍 **v0.4.0-preview.1（中文指令）**；[English documentation](README.en.md) 是该版本的英文说明。它修好了长任务停工、失败不说原因、一个项目只能用一次等问题（见[版本记录](CHANGELOG.md)），但**还没有在真实 Codex 上做过验收**。验收过的正式版是 [v0.3.3](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/tag/v0.3.3)。需要英文指令、角色提示与结果，请查看 [v0.3.4 英文运行预览](ENGLISH-PREVIEW.md)及[安装与使用检查](INSTALLATION-CHECK.md)，它不包含这次的修复。
+本文介绍 **v0.4.0-preview.1（中文指令）**；[English documentation](README.en.md) 是该版本的英文说明。它修好了长任务停工、失败不说原因、一个项目只能用一次等问题（见[版本记录](CHANGELOG.md)），已在真实 Codex 桌面版（macOS）上跑通，但 **Windows 还没有测过**。在 Windows 和 macOS 上都验收过的正式版是 [v0.3.3](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/tag/v0.3.3)。需要英文指令、角色提示与结果，请查看 [v0.3.4 英文运行预览](ENGLISH-PREVIEW.md)及[安装与使用检查](INSTALLATION-CHECK.md)，它不包含这次的修复。
 
 `Sol Project Orchestrator`
 
@@ -150,7 +150,7 @@ Sol 是本地 Codex Skill，使用 Python driver 与项目外 SQLite 账本。�
 
 ## 验证到了哪一步
 
-- **v0.4.0-preview.1**：只在本地验证过。公开套件 `85/85 PASS`，其中长任务、断点恢复和多轮用的是照 Codex 公开源码搭的模拟环境，**不是真实 Codex 验收**。
+- **v0.4.0-preview.1**：2026-12-26 在真实 Codex 桌面版（macOS）上，同一个项目连续跑通两轮，都走到了用户的最终决定。第二轮里 01 连续工作 5 分钟，流程没有中途停下。公开套件 `85/85 PASS`。执行失败、等待授权和断点恢复只在照 Codex 公开源码搭的模拟环境里测过，**Windows 还没有测过**。
 - **v0.3.3**：同一份正式 ZIP 在 Windows 和 macOS 的全新 Git 项目里各走完过一次完整流程，两次都由用户明确接受。它早于 Codex 后来对窗口工具的改动，不保证在新版 Codex 上还能跑通。
 
 包的大小、哈希和验证边界见[公开来源与验证范围](provenance/PUBLIC_PROVENANCE.md)。

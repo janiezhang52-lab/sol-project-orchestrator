@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | English
 
-**Edition scope:** this page documents **v0.4.0-preview.1, the runtime with Chinese commands**, in English. It fixes long tasks stalling, failures without reasons, and projects that could only be used once (see the [changelog](CHANGELOG.en.md)), but it **has not been accepted on a real Codex host yet**. The accepted formal release is [v0.3.3](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/tag/v0.3.3). For **v0.3.4 with English commands, role prompts, and results**, use the [English runtime preview](ENGLISH-PREVIEW.md) and its [installation and usage check](INSTALLATION-CHECK.md); it does not include these fixes.
+**Edition scope:** this page documents **v0.4.0-preview.1, the runtime with Chinese commands**, in English. It fixes long tasks stalling, failures without reasons, and projects that could only be used once (see the [changelog](CHANGELOG.en.md)), and it has completed real runs in the Codex desktop app on macOS, but it **has not been tested on Windows yet**. The formal release accepted on both Windows and macOS is [v0.3.3](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/tag/v0.3.3). For **v0.3.4 with English commands, role prompts, and results**, use the [English runtime preview](ENGLISH-PREVIEW.md) and its [installation and usage check](INSTALLATION-CHECK.md); it does not include these fixes.
 
 `Sol Project Orchestrator`
 
@@ -154,7 +154,7 @@ Restart Codex if the new Skill does not appear. See the [official Codex Skills d
 
 ## How far each version has been verified
 
-- **v0.4.0-preview.1**: verified locally only. The public suite passes `85/85`; its long-task, recovery, and multi-round tests use a simulated host modelled on the public Codex source. This is **not a real Codex acceptance run**.
+- **v0.4.0-preview.1**: on 2026-12-26 it completed two consecutive rounds in one project in the real Codex desktop app on macOS, both reaching the user's final decision. In the second round, 01 worked for five minutes and the chain did not pause. The public suite passes `85/85`. Failed work, waiting for approval, and recovery after an interruption have been tested only against a simulated host modelled on the public Codex source. It has **not been tested on Windows yet**.
 - **v0.3.3**: the same formal ZIP completed the full chain once each in fresh Windows and macOS Git projects, both accepted explicitly by the user. It predates later changes to Codex's window tools, so it is not guaranteed to work on newer Codex versions.
 
 Package sizes, hashes, and evidence boundaries are in [public provenance](provenance/PUBLIC_PROVENANCE.en.md).
