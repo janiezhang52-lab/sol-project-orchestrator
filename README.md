@@ -134,12 +134,14 @@ Sol 适合任务链较长、会持续迭代、失败代价较高，或者需要�
 
 ## 安装
 
-- **v0.4.0-preview.1**：用本仓库的 `release/sol-project-orchestrator` 文件夹。
-- **v0.3.3**：从[发布页](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/tag/v0.3.3)下载[正式 ZIP](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/download/v0.3.3/sol-project-orchestrator-0.3.3.zip)，不使用 GitHub 自动生成的源码归档。
+- **v0.4.0-preview.1（预览版）**：从[发布页](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/tag/v0.4.0-preview.1)下载[安装包](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/download/v0.4.0-preview.1/sol-project-orchestrator-0.4.0-preview.1.zip)。
+- **v0.3.3（正式版）**：从[发布页](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/tag/v0.3.3)下载[正式 ZIP](https://github.com/janiezhang52-lab/sol-project-orchestrator/releases/download/v0.3.3/sol-project-orchestrator-0.3.3.zip)。
+
+两个版本都不要用 GitHub 自动生成的源码归档。
 
 Sol 是本地 Codex Skill，使用 Python driver 与项目外 SQLite 账本。它需要已保存的 Codex 项目及正式 Skill 列出的 Host 工具；Skill 通过 Host 获取 bundled Python。它不是独立网页服务。工具或项目绑定不匹配会停止流程，不保证兼容所有未来 Host 版本。英文资料不改变运行时的中文触发词。
 
-把其中的 7 个文件按原目录结构放入以下任一位置：
+解压后，把其中的 7 个文件按原目录结构放入以下任一位置：
 
 - 用户级：`$HOME/.agents/skills/sol-project-orchestrator`
 - 仓库级：`$REPO_ROOT/.agents/skills/sol-project-orchestrator`
